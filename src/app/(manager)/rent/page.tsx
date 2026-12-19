@@ -26,15 +26,15 @@ export default async function Rent({ searchParams }: { searchParams: { month?: s
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">Rent</h1>
-          <p className="mt-1 text-sm text-slate-500">{monthLabel(month)}, plus anything still unpaid from earlier months.</p>
+          <h1 className="glow-text text-3xl font-semibold tracking-tight">Rent</h1>
+          <p className="mt-1 text-sm text-slate-400">{monthLabel(month)}, plus anything still unpaid from earlier months.</p>
         </div>
         <div className="flex gap-2">
           {months.map((m) => (
             <Link
               key={m}
               href={`/rent?month=${m}`}
-              className={`rounded-lg px-3 py-1.5 text-sm ${m === month ? "bg-indigo-600 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}
+              className={`rounded-lg px-3 py-1.5 text-sm ${m === month ? "bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-[0_0_20px_-4px] shadow-indigo-500/70" : "bg-white/[0.04] text-slate-300 ring-1 ring-white/10"}`}
             >
               {monthLabel(m).split(" ")[0].slice(0, 3)}
             </Link>
@@ -43,7 +43,7 @@ export default async function Rent({ searchParams }: { searchParams: { month?: s
       </div>
       <div className="card mt-6 overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
+          <thead className="bg-white/[0.03] text-left text-xs uppercase text-slate-400">
             <tr>
               <th className="px-5 py-3">Tenant</th>
               <th className="px-5 py-3">Month</th>
@@ -53,23 +53,23 @@ export default async function Rent({ searchParams }: { searchParams: { month?: s
               <th className="px-5 py-3 text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-white/5">
             {charges.map((c) => {
               const state = c.reportedAt && !c.paidAt ? "reported" : chargeState(c);
               const unit = `${c.lease.unit.property.name} ${c.lease.unit.label}`;
               return (
-                <tr key={c.id} className={state === "overdue" ? "bg-rose-50/40" : ""}>
+                <tr key={c.id} className={state === "overdue" ? "bg-rose-500/[0.06]" : ""}>
                   <td className="px-5 py-3">
                     <p className="font-medium">{c.lease.tenant.name}</p>
-                    <p className="text-xs text-slate-500">{unit}</p>
+                    <p className="text-xs text-slate-400">{unit}</p>
                   </td>
                   <td className="px-5 py-3">{monthLabel(c.month)}</td>
                   <td className="px-5 py-3 text-right font-medium">{rupees(c.amount)}</td>
-                  <td className="px-5 py-3 text-slate-500">{shortDate(c.dueDate)}</td>
+                  <td className="px-5 py-3 text-slate-400">{shortDate(c.dueDate)}</td>
                   <td className="px-5 py-3">
                     <StatusPill status={state} />
-                    {c.paidAt && <p className="mt-1 text-xs text-slate-500">{c.method} · {shortDate(c.paidAt)}</p>}
-                    {state === "reported" && <p className="mt-1 text-xs text-slate-500">UPI ref {c.reference}</p>}
+                    {c.paidAt && <p className="mt-1 text-xs text-slate-400">{c.method} · {shortDate(c.paidAt)}</p>}
+                    {state === "reported" && <p className="mt-1 text-xs text-slate-400">UPI ref {c.reference}</p>}
                   </td>
                   <td className="px-5 py-3 text-right">
                     {!c.paidAt && (

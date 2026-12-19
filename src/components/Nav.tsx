@@ -21,7 +21,7 @@ export function Nav() {
           <Link
             key={l.href}
             href={l.href}
-            className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm ${active ? "bg-indigo-50 font-medium text-indigo-700" : "text-slate-600 hover:bg-slate-100"}`}
+            className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm ${active ? "bg-indigo-500/10 font-medium text-indigo-300" : "text-slate-300 hover:bg-white/[0.06]"}`}
           >
             <span className="w-5 text-center">{l.icon}</span>
             {l.label}

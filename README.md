@@ -78,4 +78,4 @@ Checks due dates (including short months), paid / late / upcoming status, and th
 
 ### Tech
 
-Next.js 14, TypeScript, Tailwind CSS, Prisma with SQLite, Vitest.
+Next.js 14, TypeScript, Tailwind CSS (dark glass design), Prisma with SQLite, Vitest.

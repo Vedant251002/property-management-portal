@@ -23,40 +23,40 @@ export default async function Portal() {
   const upiId = process.env.LANDLORD_UPI_ID ?? "landlord@upi";
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
+    <div className="min-h-screen bg-white/[0.03]">
+      <header className="border-b border-white/10 bg-white/[0.04]">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white">⌂</div>
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl logo-glow text-lg">⌂</div>
             <div>
               <p className="font-semibold leading-tight">My home</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 {lease.unit.property.name}, {lease.unit.label}
               </p>
             </div>
           </div>
           <form action={logoutAction}>
-            <button className="text-sm text-slate-500 hover:underline">Sign out</button>
+            <button className="text-sm text-slate-400 hover:underline">Sign out</button>
           </form>
         </div>
       </header>
 
       <main className="mx-auto max-w-4xl space-y-6 px-6 py-8">
-        <h1 className="text-2xl font-semibold">Hello, {user.name.split(" ")[0]}</h1>
+        <h1 className="glow-text text-3xl font-semibold tracking-tight">Hello, {user.name.split(" ")[0]}</h1>
 
         <section className="card p-5">
           <h2 className="font-semibold">Rent</h2>
           {unpaid.length === 0 ? (
-            <p className="mt-2 text-sm text-emerald-700">You&apos;re all paid up. Thank you!</p>
+            <p className="mt-2 text-sm text-emerald-300">You&apos;re all paid up. Thank you!</p>
           ) : (
             unpaid.map((c) => (
-              <div key={c.id} className="mt-3 rounded-xl bg-slate-50 p-4 text-sm">
+              <div key={c.id} className="mt-3 rounded-xl bg-white/[0.03] p-4 text-sm">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-medium">
                       {monthLabel(c.month)}: {rupees(c.amount)}
                     </p>
-                    <p className="text-slate-500">Due {shortDate(c.dueDate)}</p>
+                    <p className="text-slate-400">Due {shortDate(c.dueDate)}</p>
                   </div>
                   <StatusPill status={c.reportedAt ? "reported" : chargeState(c)} />
                 </div>
@@ -76,7 +76,7 @@ export default async function Portal() {
               </div>
             ))
           )}
-          <p className="mt-4 text-xs text-slate-500">
+          <p className="mt-4 text-xs text-slate-400">
             Monthly rent {rupees(lease.rent)}, due on day {lease.dueDay} of each month. Lease until {shortDate(lease.endDate)}.
           </p>
         </section>
@@ -104,23 +104,23 @@ export default async function Portal() {
           <h2 className="font-semibold">My requests</h2>
           <ul className="mt-3 space-y-3">
             {requests.map((r) => (
-              <li key={r.id} className="rounded-xl bg-slate-50 p-4 text-sm">
+              <li key={r.id} className="rounded-xl bg-white/[0.03] p-4 text-sm">
                 <div className="flex items-center justify-between">
                   <p className="font-medium">{r.title}</p>
                   <StatusPill status={r.status} />
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-400">
                   Raised {shortDate(r.createdAt)}
                   {r.assignedTo ? ` · ${r.assignedTo}` : ""}
                 </p>
                 {r.updates.map((u) => (
-                  <p key={u.id} className="mt-2 border-l-2 border-indigo-200 pl-3 text-slate-600">
-                    {u.note} <span className="text-xs text-slate-400">({shortDate(u.createdAt)})</span>
+                  <p key={u.id} className="mt-2 border-l-2 border-indigo-500/30 pl-3 text-slate-300">
+                    {u.note} <span className="text-xs text-slate-500">({shortDate(u.createdAt)})</span>
                   </p>
                 ))}
               </li>
             ))}
-            {requests.length === 0 && <li className="text-sm text-slate-500">No requests yet.</li>}
+            {requests.length === 0 && <li className="text-sm text-slate-400">No requests yet.</li>}
           </ul>
         </section>
       </main>
