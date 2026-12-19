@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int     @id @default(autoincrement())
+  email        String  @unique
+  name         String
+  passwordHash String
+  role         String  // "manager" | "tenant"
+  tenantId     Int?    @unique
+  tenant       Tenant? @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+}
+
+model Property {
+  id      Int    @id @default(autoincrement())
+  name    String
+  address String
+  units   Unit[]
+}
+
+model Unit {
+  id         Int       @id @default(autoincrement())
+  propertyId Int
+  property   Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  label      String    // e.g. "A-302"
+  bedrooms   Int
+  areaSqft   Int
+  rent       Int       // asking rent per month, in rupees
+  leases     Lease[]
+  requests   MaintenanceRequest[]
+}
+
+model Tenant {
+  id       Int     @id @default(autoincrement())
+  name     String
+  phone    String
+  email    String
+  user     User?
+  leases   Lease[]
+  requests MaintenanceRequest[]
+}
+
+model Lease {
+  id        Int       @id @default(autoincrement())
+  unitId    Int
+  unit      Unit      @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  tenantId  Int
+  tenant    Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  rent      Int
+  deposit   Int
+  dueDay    Int       // day of month rent is due
+  startDate DateTime
+  endDate   DateTime
+  active    Boolean   @default(true)
+  charges   RentCharge[]
+}
+
+model RentCharge {
+  id      Int       @id @default(autoincrement())
+  leaseId Int
+  lease   Lease     @relation(fields: [leaseId], references: [id], onDelete: Cascade)
+  month   String    // "2026-12"
+  amount  Int
+  dueDate DateTime
+  paidAt  DateTime?
+  method  String?   // "UPI" | "Bank transfer" | "Cash" | "Cheque"
+  reference String?
+  reportedAt DateTime? // tenant says they paid; manager confirms
+
+  @@unique([leaseId, month])
+}
+
+model MaintenanceRequest {
+  id          Int      @id @default(autoincrement())
+  unitId      Int
+  unit        Unit     @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  tenantId    Int
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  title       String
+  details     String
+  category    String   // "Plumbing" | "Electrical" | "Appliance" | "Carpentry" | "Other"
+  priority    String   // "Low" | "Normal" | "Urgent"
+  status      String   @default("Open") // "Open" | "Scheduled" | "In progress" | "Resolved"
+  assignedTo  String?
+  scheduledFor DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  updates     RequestUpdate[]
+}
+
+model RequestUpdate {
+  id        Int                @id @default(autoincrement())
+  requestId Int
+  request   MaintenanceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  author    String
+  note      String
+  createdAt DateTime           @default(now())
+}
